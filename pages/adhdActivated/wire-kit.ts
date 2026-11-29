@@ -2,7 +2,7 @@
 // hides what's behind, the lines sit on top. Shared by the page scenes.
 import * as THREE from "three";
 import { PALETTE, onTheme } from "./ai-theme";
-import { LITE } from "../viewport";
+import { LITE } from "../../src/core/viewport";
 
 // Always the current theme's colors.
 export const COLORS = {
