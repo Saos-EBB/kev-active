@@ -10,11 +10,11 @@
 // while nothing else moves one of them hops to say "take me". A click follows
 // them, a drag throws them.
 import * as THREE from "three";
-import { bladeGeometry } from "../contact/skull/parts";
+import { bladeGeometry } from "../../src/contact/skull/parts";
 import { half, loadModel, wireModel } from "./models";
 import { BLUE, CALM, COLORS, box, dispose, follow, part, reducedMotion, runScene } from "./wire-kit";
 import { THEME } from "./ai-theme";
-import { LITE } from "../viewport";
+import { LITE } from "../../src/core/viewport";
 import { fx } from "./loud";
 
 const CUT_AT = 1.8; // s until the blade is in the middle of the piñata

@@ -18,15 +18,15 @@
 // The skull, blade and flying blood are the contact section's scene; only the
 // paint on the walls is new.
 import gsap from "gsap";
-import { createSkullScene } from "../contact/skull/skull-scene";
-import { ABOUT } from "../about/about-content";
-import { initEngineering, hasEngineering, engHref } from "../engineering";
-import { projectCards, relocalizeCards } from "../projects/projects-data";
-import { LANG, live, onLang, switchLang, type Lang } from "../i18n";
-import { revokeConsent, type ConsentId } from "../consent";
-import { DATENSCHUTZ, IMPRESSUM } from "../legal/legal-content";
-import { renderConsents } from "../legal/legal-overlay";
-import { UI } from "../i18n/ui";
+import { createSkullScene } from "../../src/contact/skull/skull-scene";
+import { ABOUT } from "../../src/about/about-content";
+import { initEngineering, hasEngineering, engHref } from "../../src/engineering";
+import { projectCards, relocalizeCards } from "../../src/projects/projects-data";
+import { LANG, live, onLang, switchLang, type Lang } from "../../src/i18n";
+import { revokeConsent, type ConsentId } from "../../src/core/consent";
+import { DATENSCHUTZ, IMPRESSUM } from "../../src/legal/legal-content";
+import { renderConsents } from "../../src/legal/legal-overlay";
+import { UI } from "../../src/i18n/ui";
 import { createPinataBurst } from "./pinata-burst";
 import { createProjectFrame } from "./project-frame";
 import { createToolScene } from "./tool-scene";
