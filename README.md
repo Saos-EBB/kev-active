@@ -46,7 +46,7 @@ Entstanden ist die Seite laut `git log` am 2026-11-01 als `/agressiveIntro` (ein
 
 **Scroll-Schleife nur bei Bedarf.** Die beiden Lenis-Instanzen laufen nicht dauerhaft: `scrollTick()` stoppt nach sechs Frames ohne Bewegung, `wakeScroll()` startet sie beim nächsten Rad-Ereignis neu.
 
-**Engineering-Overlay.** `src/engineering/` öffnet über `#eng/<projekt>/…` einen Modul-Graphen zu YourBrand, TschoBBo und kev.dev. Nur der Router (`index.ts`) lädt mit der Seite, `overlay.ts` und die Daten sind ein eigener Chunk.
+**Engineering-Overlay, ausgeblendet.** `src/engineering/` hatte über `#eng/<projekt>/…` einen Modul-Graphen zu YourBrand, TschoBBo und kev.dev geöffnet. Der Code bleibt, aber `ENGINEERING_ENABLED = false` in `src/engineering/index.ts` schaltet den Link „Graph und Code ansehen“ ab und entfernt alte `#eng/…`-Hashes still, man landet auf der Seite.
 
 **Build.** `vite.config.ts` hat eine `PAGES`-Tabelle (URL-Name → Ordner). Das Plugin `page-urls` verschiebt die gebaute Seite nach `dist/adhdActivated.html`, damit die URL nicht vom Ordner abhängt. Schriften werden nie ins CSS eingebettet (`assetsInlineLimit`).
 
@@ -65,8 +65,6 @@ Cons:
 - Altlasten aus kev.dev: Die Widgets aus `src/projects/widgets/` und MediaPipe werden mitgebaut (u. a. eine 11,8 MB große `.wasm`), sind auf dieser Seite aber nicht erreichbar. `dist/` wächst dadurch auf rund 36 MB. Auch der Datenschutztext beschreibt Dienste (YouTube, CheerpJ, FaceDots), die die Seite nicht nutzt.
 - Ein Modul mit über 1200 Zeilen (`aggressive-intro.ts`) steuert fast alles; Zustand liegt in Modul-Variablen.
 - Keine Tests, keine CI, keine Security-Header oder CSP in `vercel.json`. `targetOf()` prüft Pfade mit `in` statt `Object.hasOwn`, `/adhdActivated/__proto__` würde als Seite gelten.
-- Der Footer-Link `[more stuff]` zeigt auf `/links`, das es in diesem Repo nicht gibt (404). Die Seite liegt jetzt unter https://kev-me.vercel.app/links.
-
 ## Lokal starten
 
 ```sh
